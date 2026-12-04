@@ -1,0 +1,26 @@
+# AxiomServe serving image for an NVIDIA GPU (live model through vLLM).
+#
+# Build:   docker build -f deploy/docker/Dockerfile.gpu -t axiomserve:gpu .
+# Run:     docker run --gpus all -p 8000:8000 -p 50051:50051 \
+#              -v ~/.cache/huggingface:/home/axiom/.cache/huggingface axiomserve:gpu
+#
+# The vLLM image already contains CUDA, PyTorch and vLLM (match the version used to collect the traces).
+ARG VLLM_TAG=v0.34.0
+FROM vllm/vllm-openai:${VLLM_TAG}
+ENV PIP_NO_CACHE_DIR=1 PYTHONUNBUFFERED=1 \
+    AXIOM_BUNDLE=/app/bundle AXIOM_MAX_BATCH=32 AXIOM_BACKEND=vllm \
+    AXIOM_MODEL=Qwen/Qwen2.5-1.5B-Instruct
+WORKDIR /src
+COPY pyproject.toml README.md ./
+COPY src ./src
+RUN pip install ".[serve]"
+RUN useradd --create-home --uid 10001 axiom
+COPY --chown=axiom:axiom proto /app/proto
+COPY --chmod=755 deploy/docker/entrypoint.sh /app/entrypoint.sh
+# Only the policy and run.json (decoding settings) are needed: answers come from the live model.
+COPY --chown=axiom:axiom deploy/bundle/policy /app/bundle/policy
+COPY --chown=axiom:axiom deploy/bundle/runs /app/bundle/runs
+WORKDIR /app
+USER axiom
+EXPOSE 8000 50051
+ENTRYPOINT ["/app/entrypoint.sh"]

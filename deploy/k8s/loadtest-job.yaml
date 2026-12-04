@@ -1,0 +1,24 @@
+# In-cluster traffic for the autoscaling demo (not part of the kustomization; apply it on its own):
+#   kubectl apply -f deploy/k8s/loadtest-job.yaml && kubectl -n axiomserve logs -f job/axiom-loadtest
+# Three steps: light load, about 1.5x one replica's capacity, then about 3x. Fresh connections per request
+# so the Service spreads requests over every replica, including ones KEDA adds during the run.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: axiom-loadtest
+  namespace: axiomserve
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext: {runAsNonRoot: true, runAsUser: 10001}
+      containers:
+        - name: loadtest
+          image: axiomserve:cpu
+          imagePullPolicy: IfNotPresent
+          command: ["axiom", "loadtest", "--url", "http://axiomserve:8000", "--rps", "0.5,3,6",
+                    "--step-seconds", "180", "--deadline", "60", "--fresh-connections"]
+          env: [{name: HOME, value: /tmp}]
+          resources: {requests: {cpu: 200m, memory: 256Mi}, limits: {memory: 1Gi}}

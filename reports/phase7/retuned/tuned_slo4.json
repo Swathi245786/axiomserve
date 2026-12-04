@@ -1,0 +1,14 @@
+{
+  "axiom": {
+    "best": {
+      "price_mult": 1.0,
+      "elasticity": 1.0,
+      "switch_pressure": 0.0
+    }
+  },
+  "fixed1-edf": {
+    "best": {
+      "shed_factor": 1.0
+    }
+  }
+}

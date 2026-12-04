@@ -1,0 +1,57 @@
+{
+  "cases": 3768,
+  "agree": 3768,
+  "agreement": 1.0,
+  "datasets": {
+    "gsm8k": {
+      "cases": 1200,
+      "same_correct": 1200,
+      "same_cost": 1200,
+      "offline_acc": 0.9,
+      "live_acc": 0.9,
+      "offline_tokens": 653.1967,
+      "live_tokens": 653.1967,
+      "policy": "voc:free(lambda=1.78e-05,margin=0.0)"
+    },
+    "leetcode": {
+      "cases": 1200,
+      "same_correct": 1200,
+      "same_cost": 1200,
+      "offline_acc": 0.3125,
+      "live_acc": 0.3125,
+      "offline_tokens": 702.7625,
+      "live_tokens": 702.7625,
+      "policy": "voc:seq(lambda=3.16e-05,margin=None)"
+    },
+    "math": {
+      "cases": 1200,
+      "same_correct": 1200,
+      "same_cost": 1200,
+      "offline_acc": 0.6758,
+      "live_acc": 0.6758,
+      "offline_tokens": 1381.7175,
+      "live_tokens": 1381.7175,
+      "policy": "voc:free(lambda=1.78e-05,margin=0.0)"
+    },
+    "mbpp": {
+      "cases": 168,
+      "same_correct": 168,
+      "same_cost": 168,
+      "offline_acc": 0.4583,
+      "live_acc": 0.4583,
+      "offline_tokens": 335.4107,
+      "live_tokens": 335.4107,
+      "policy": "voc:free(lambda=1.78e-04,margin=None)"
+    }
+  },
+  "mismatches": [],
+  "controller_outputs": {
+    "compared": 24283,
+    "max_abs_diff": 3.273053342083296e-06,
+    "not_in_offline_table": 0
+  },
+  "acceptance": {
+    "decisions_equal": "PASS",
+    "controller_outputs_equal": "PASS"
+  }
+}

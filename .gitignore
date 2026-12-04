@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Downloaded/generated data (re-create with `uv run axiom prepare-data`)
+data/
+# keep the reports folder, but not every local run
+reports/*.json
+!reports/.gitkeep
+
+# macOS
+.DS_Store
+
+# experiment outputs (large; kept on Google Drive)
+runs/
+
+# trained models (re-create with `axiom train-controller`)
+models/
+deploy/bundle/
+
+# large raw request log from the Phase 6 benchmark (summary is in serve_bench.json/.md)
+reports/phase6/serve_bench_requests.jsonl
+
+# local downloads and archives, not part of the project
+Claude outputs/
+*.zip

@@ -1,0 +1,42 @@
+// gRPC API of the AxiomServe live engine (same engine as the HTTP API).
+// Regenerate the Python stubs after editing:  uv run axiom gen-grpc
+syntax = "proto3";
+
+package axiomserve.v1;
+
+service AxiomServe {
+  // Solve one problem; returns when the engine has answered (or shed) it.
+  rpc Solve(SolveRequest) returns (SolveReply);
+  // Solve several problems concurrently; replies stream back in completion order.
+  rpc SolveMany(stream SolveRequest) returns (stream SolveReply);
+  rpc Health(HealthRequest) returns (HealthReply);
+}
+
+message SolveRequest {
+  string question = 1;             // free-text math question (live backend), or
+  string uid = 2;                  // a recorded problem id (replay backend)
+  string dataset = 3;              // gsm8k | math | mbpp | leetcode
+  optional double deadline_s = 4;  // per-request SLO in seconds; unset = no deadline
+  string tag = 5;                  // echoed back (match SolveMany replies to requests)
+}
+
+message SolveReply {
+  string tag = 1;
+  string status = 2;               // done | shed
+  optional string answer = 3;
+  int32 answers_used = 4;
+  double tokens = 5;
+  double latency_s = 6;
+  bool on_time = 7;
+  optional bool correct_if_known = 8;   // replay backend only
+  repeated string decisions = 9;        // e.g. "answer 1: stopped at 256 tokens, P(correct)=0.88"
+}
+
+message HealthRequest {}
+
+message HealthReply {
+  bool ok = 1;
+  string backend = 2;
+  map<string, string> policies = 3;
+  int32 max_batch = 4;
+}

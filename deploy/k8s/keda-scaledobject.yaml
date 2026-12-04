@@ -1,0 +1,33 @@
+# Autoscale on queue depth. KEDA reads Prometheus and drives an HPA for the Deployment:
+#   desired replicas = ceil( sum(axiom_queue_length) / threshold )
+# i.e. add a replica for every `threshold` requests waiting for a batch slot.
+# Install KEDA first:  kubectl apply --server-side -f \
+#   https://github.com/kedacore/keda/releases/download/v2.20.2/keda-2.20.2.yaml
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: axiomserve
+  namespace: axiomserve
+spec:
+  scaleTargetRef:
+    name: axiomserve
+  minReplicaCount: 1
+  maxReplicaCount: 4
+  # With minReplicaCount >= 1 the HPA polls the metric itself (every 15 s); pollingInterval/cooldownPeriod
+  # only matter for scale-to-zero, so they are left out.
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 0
+          policies: [{type: Pods, value: 2, periodSeconds: 15}]
+        scaleDown:                 # leave slowly: a GPU pod is expensive to start again
+          stabilizationWindowSeconds: 180   # a full load step: avoid scale-down/up flapping
+          policies: [{type: Pods, value: 1, periodSeconds: 60}]
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.axiomserve.svc:9090
+        query: sum(axiom_queue_length{namespace="axiomserve"})
+        threshold: "8"             # target queued requests per replica (max batch is 32)
+        activationThreshold: "1"

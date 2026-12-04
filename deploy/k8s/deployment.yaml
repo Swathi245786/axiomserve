@@ -1,0 +1,67 @@
+# AxiomServe pods. Default: CPU image with the replay backend (runs anywhere, e.g. kind on a laptop).
+# The GPU variant (deploy/k8s/gpu) patches this Deployment for an NVIDIA node and the vLLM backend.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: axiomserve
+  namespace: axiomserve
+  labels: {app: axiomserve}
+spec:
+  replicas: 1                      # KEDA owns the replica count once the ScaledObject is applied
+  selector:
+    matchLabels: {app: axiomserve}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: axiomserve}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: /metrics
+    spec:
+      # Scale-down must not drop answers: requests run up to ~60 s (deadline), the server drains for up to
+      # 90 s (`--drain-seconds`), so give the pod 120 s before Kubernetes force-kills it.
+      terminationGracePeriodSeconds: 120
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: axiom
+          image: axiomserve:cpu
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8000}
+            - {name: grpc, containerPort: 50051}
+          lifecycle:
+            preStop:              # keep serving for 10 s while the Service stops routing new requests here
+              exec: {command: ["sleep", "10"]}
+          env:
+            - {name: AXIOM_MAX_BATCH, value: "32"}
+            - {name: HOME, value: /tmp}            # read-only root filesystem: caches go to /tmp
+          # Loading the policy + recorded answers takes a few seconds; the vLLM backend takes minutes.
+          startupProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:            # only receive traffic once the engine thread runs
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:             # restart a pod whose HTTP server stops answering
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}   # small so 4 replicas fit a laptop kind cluster
+            limits: {memory: 3Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {}

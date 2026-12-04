@@ -1,0 +1,21 @@
+# Only the code, proto files and the small serving bundle go into the image.
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+runs
+models
+data
+reports
+notebooks
+tests
+docs
+scripts
+Claude outputs
+*.zip
+deploy/k8s
+deploy/grafana
+deploy/prometheus

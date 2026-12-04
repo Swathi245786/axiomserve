@@ -1,0 +1,37 @@
+- op: replace
+  path: /spec/template/spec/containers/0/env
+  value:
+    - {name: AXIOM_BACKEND, value: vllm}
+    - {name: AXIOM_MODEL, value: Qwen/Qwen2.5-1.5B-Instruct}
+    - {name: AXIOM_MAX_BATCH, value: "32"}
+    - {name: HOME, value: /home/axiom}
+    - {name: HF_HOME, value: /models/hf}        # model weights cached on a volume, not re-downloaded per pod
+- op: replace
+  path: /spec/template/spec/containers/0/resources
+  value:
+    requests: {cpu: "4", memory: 16Gi, nvidia.com/gpu: 1}
+    limits: {memory: 24Gi, nvidia.com/gpu: 1}
+- op: replace
+  path: /spec/template/spec/containers/0/securityContext
+  value: {allowPrivilegeEscalation: false}
+- op: replace                       # vLLM loads weights + captures CUDA graphs: allow up to 10 minutes
+  path: /spec/template/spec/containers/0/startupProbe/failureThreshold
+  value: 120
+- op: add
+  path: /spec/template/spec/nodeSelector
+  value: {nvidia.com/gpu.present: "true"}
+- op: add
+  path: /spec/template/spec/tolerations
+  value: [{key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}]
+- op: replace
+  path: /spec/template/spec/containers/0/volumeMounts
+  value:
+    - {name: tmp, mountPath: /tmp}
+    - {name: dshm, mountPath: /dev/shm}       # vLLM workers share tensors through /dev/shm
+    - {name: models, mountPath: /models}
+- op: replace
+  path: /spec/template/spec/volumes
+  value:
+    - {name: tmp, emptyDir: {}}
+    - {name: dshm, emptyDir: {medium: Memory, sizeLimit: 4Gi}}
+    - {name: models, emptyDir: {sizeLimit: 40Gi}}   # use a PersistentVolumeClaim in a real cluster

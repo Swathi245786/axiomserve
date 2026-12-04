@@ -1,0 +1,10 @@
+# GPU variant: the same stack, with the serving pods on an NVIDIA node running the live model through vLLM.
+# Needs the NVIDIA device plugin (or GPU operator) on the cluster, so nodes advertise `nvidia.com/gpu`.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [..]
+images:
+  - {name: axiomserve, newTag: gpu}   # in a real cluster add newName: <your-registry>/axiomserve
+patches:
+  - path: gpu-patch.yaml
+    target: {kind: Deployment, name: axiomserve}

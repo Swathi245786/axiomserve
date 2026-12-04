@@ -1,0 +1,373 @@
+{
+  "capacity_rps": 2.3143040253719387,
+  "timing": {
+    "a": 0.019585219366442558,
+    "b": 0.0008279430066509309,
+    "prefill": 4e-05,
+    "observe": 0.0002929664595102601
+  },
+  "slo_s": {
+    "math": 60.0,
+    "code": 40.0
+  },
+  "duration_s": 600.0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "loads": [
+    0.75,
+    1.5
+  ],
+  "slo_scales": [
+    1.0
+  ],
+  "kv_tokens": null,
+  "tuned_knobs": {
+    "axiom": {
+      "price_mult": 10.0,
+      "elasticity": 1.0,
+      "switch_pressure": 0.0
+    },
+    "fixed1-edf": {
+      "shed_factor": 1.0
+    }
+  },
+  "summary": [
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "mode": "fixed1-edf",
+      "seeds": 5,
+      "goodput_mean": 2391.5,
+      "goodput_ci": [
+        2286.5,
+        2496.4
+      ],
+      "accuracy_mean": 0.421,
+      "p90_mean": 24.2,
+      "shed_mean": 0.0,
+      "preemptions_mean": 0.0
+    },
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "mode": "axiom",
+      "seeds": 5,
+      "goodput_mean": 2391.5,
+      "goodput_ci": [
+        2286.5,
+        2496.4
+      ],
+      "accuracy_mean": 0.421,
+      "p90_mean": 24.2,
+      "shed_mean": 0.0,
+      "preemptions_mean": 0.0,
+      "vs_edf_pct_mean": 0.0,
+      "vs_edf_pct_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "mode": "fixed1-edf",
+      "seeds": 5,
+      "goodput_mean": 3458.1,
+      "goodput_ci": [
+        3304.4,
+        3611.9
+      ],
+      "accuracy_mean": 0.3983,
+      "p90_mean": 57.4,
+      "shed_mean": 410.2,
+      "preemptions_mean": 0.0
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "mode": "axiom",
+      "seeds": 5,
+      "goodput_mean": 3458.1,
+      "goodput_ci": [
+        3304.4,
+        3611.9
+      ],
+      "accuracy_mean": 0.3983,
+      "p90_mean": 57.4,
+      "shed_mean": 410.2,
+      "preemptions_mean": 0.0,
+      "vs_edf_pct_mean": 0.0,
+      "vs_edf_pct_ci": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "seed": 0,
+      "mode": "fixed1-edf",
+      "goodput": 2293.3,
+      "share": 0.403,
+      "accuracy": 0.403,
+      "p90": 21.94,
+      "shed": 0,
+      "preemptions": 0,
+      "tokens": 294.2
+    },
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "seed": 0,
+      "mode": "axiom",
+      "goodput": 2293.3,
+      "share": 0.403,
+      "accuracy": 0.403,
+      "p90": 21.94,
+      "shed": 0,
+      "preemptions": 0,
+      "tokens": 294.2
+    },
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "seed": 1,
+      "mode": "fixed1-edf",
+      "goodput": 2405.3,
+      "share": 0.4295,
+      "accuracy": 0.4305,
+      "p90": 24.66,
+      "shed": 0,
+      "preemptions": 0,
+      "tokens": 301.2
+    },
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "seed": 1,
+      "mode": "axiom",
+      "goodput": 2405.3,
+      "share": 0.4295,
+      "accuracy": 0.4305,
+      "p90": 24.66,
+      "shed": 0,
+      "preemptions": 0,
+      "tokens": 301.2
+    },
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "seed": 2,
+      "mode": "fixed1-edf",
+      "goodput": 2320.0,
+      "share": 0.4062,
+      "accuracy": 0.408,
+      "p90": 23.96,
+      "shed": 0,
+      "preemptions": 0,
+      "tokens": 295.1
+    },
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "seed": 2,
+      "mode": "axiom",
+      "goodput": 2320.0,
+      "share": 0.4062,
+      "accuracy": 0.408,
+      "p90": 23.96,
+      "shed": 0,
+      "preemptions": 0,
+      "tokens": 295.1
+    },
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "seed": 3,
+      "mode": "fixed1-edf",
+      "goodput": 2442.7,
+      "share": 0.426,
+      "accuracy": 0.426,
+      "p90": 25.85,
+      "shed": 0,
+      "preemptions": 0,
+      "tokens": 316.1
+    },
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "seed": 3,
+      "mode": "axiom",
+      "goodput": 2442.7,
+      "share": 0.426,
+      "accuracy": 0.426,
+      "p90": 25.85,
+      "shed": 0,
+      "preemptions": 0,
+      "tokens": 316.1
+    },
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "seed": 4,
+      "mode": "fixed1-edf",
+      "goodput": 2496.0,
+      "share": 0.4366,
+      "accuracy": 0.4375,
+      "p90": 24.59,
+      "shed": 0,
+      "preemptions": 0,
+      "tokens": 299.1
+    },
+    {
+      "study": "slo x1",
+      "load": 0.75,
+      "seed": 4,
+      "mode": "axiom",
+      "goodput": 2496.0,
+      "share": 0.4366,
+      "accuracy": 0.4375,
+      "p90": 24.59,
+      "shed": 0,
+      "preemptions": 0,
+      "tokens": 299.1
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "seed": 0,
+      "mode": "fixed1-edf",
+      "goodput": 3589.3,
+      "share": 0.3214,
+      "accuracy": 0.4008,
+      "p90": 56.77,
+      "shed": 375,
+      "preemptions": 0,
+      "tokens": 231.2
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "seed": 0,
+      "mode": "axiom",
+      "goodput": 3589.3,
+      "share": 0.3214,
+      "accuracy": 0.4008,
+      "p90": 56.77,
+      "shed": 375,
+      "preemptions": 0,
+      "tokens": 231.2
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "seed": 1,
+      "mode": "fixed1-edf",
+      "goodput": 3509.3,
+      "share": 0.3089,
+      "accuracy": 0.4099,
+      "p90": 58.66,
+      "shed": 432,
+      "preemptions": 0,
+      "tokens": 232.7
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "seed": 1,
+      "mode": "axiom",
+      "goodput": 3509.3,
+      "share": 0.3089,
+      "accuracy": 0.4099,
+      "p90": 58.66,
+      "shed": 432,
+      "preemptions": 0,
+      "tokens": 232.7
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "seed": 2,
+      "mode": "fixed1-edf",
+      "goodput": 3280.0,
+      "share": 0.2908,
+      "accuracy": 0.3763,
+      "p90": 55.62,
+      "shed": 401,
+      "preemptions": 0,
+      "tokens": 235.6
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "seed": 2,
+      "mode": "axiom",
+      "goodput": 3280.0,
+      "share": 0.2908,
+      "accuracy": 0.3763,
+      "p90": 55.62,
+      "shed": 401,
+      "preemptions": 0,
+      "tokens": 235.6
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "seed": 3,
+      "mode": "fixed1-edf",
+      "goodput": 3386.7,
+      "share": 0.3031,
+      "accuracy": 0.4008,
+      "p90": 58.18,
+      "shed": 436,
+      "preemptions": 0,
+      "tokens": 240.8
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "seed": 3,
+      "mode": "axiom",
+      "goodput": 3386.7,
+      "share": 0.3031,
+      "accuracy": 0.4008,
+      "p90": 58.18,
+      "shed": 436,
+      "preemptions": 0,
+      "tokens": 240.8
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "seed": 4,
+      "mode": "fixed1-edf",
+      "goodput": 3525.3,
+      "share": 0.3136,
+      "accuracy": 0.4039,
+      "p90": 57.52,
+      "shed": 407,
+      "preemptions": 0,
+      "tokens": 237.3
+    },
+    {
+      "study": "slo x1",
+      "load": 1.5,
+      "seed": 4,
+      "mode": "axiom",
+      "goodput": 3525.3,
+      "share": 0.3136,
+      "accuracy": 0.4039,
+      "p90": 57.52,
+      "shed": 407,
+      "preemptions": 0,
+      "tokens": 237.3
+    }
+  ]
+}

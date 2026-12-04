@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dependencies
+        run: |
+          uv sync --extra serve
+          # the controller needs PyTorch; the CPU-only build is small and enough for tests
+          uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Lint
+        run: uv run --no-sync ruff check .
+      - name: Build sandbox image (so the Docker isolation tests run too)
+        run: uv run --no-sync python -c "from axiomserve.verify.code_sandbox import DockerSandbox; DockerSandbox().prepare()"
+      - name: Unit tests
+        run: uv run --no-sync pytest -v
+      - name: Sandbox hostile-program check (Docker)
+        run: uv run --no-sync axiom sandbox-check --backend docker

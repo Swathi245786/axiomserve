@@ -1,0 +1,17 @@
+# kubectl apply -k deploy/k8s          (CPU replay image; needs KEDA installed for autoscaling)
+# kubectl apply -k deploy/k8s/gpu      (NVIDIA GPU node + vLLM backend)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+  - monitoring/prometheus.yaml
+  - monitoring/grafana.yaml
+  - keda-scaledobject.yaml
+configMapGenerator:
+  - name: grafana-dashboard
+    namespace: axiomserve
+    files: [monitoring/axiomserve.json]   # copy of deploy/grafana/dashboards/axiomserve.json
+generatorOptions:
+  disableNameSuffixHash: true

@@ -1,0 +1,36 @@
+# Local production stack: AxiomServe + Prometheus + Grafana.
+#   uv run axiom export-demo                      # once: writes deploy/bundle (~tens of MB)
+#   docker compose -f deploy/docker-compose.yml up --build
+#   API http://localhost:8000   gRPC localhost:50051   Prometheus http://localhost:9090   Grafana http://localhost:3000
+name: axiomserve
+services:
+  axiom:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile
+    image: axiomserve:cpu
+    ports: ["8000:8000", "50051:50051"]
+    environment:
+      AXIOM_MAX_BATCH: "32"
+    stop_grace_period: 120s          # let in-flight requests finish (server drains for up to 90 s)
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2d"]
+    volumes: ["./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+    depends_on: [axiom]
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/axiomserve.json
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus]
