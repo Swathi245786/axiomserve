@@ -7,7 +7,7 @@ __pycache__/
 *.egg-info/
 
 # Downloaded/generated data (re-create with `uv run axiom prepare-data`)
-data/
+/data/
 # keep the reports folder, but not every local run
 reports/*.json
 !reports/.gitkeep
@@ -16,10 +16,10 @@ reports/*.json
 .DS_Store
 
 # experiment outputs (large; kept on Google Drive)
-runs/
+/runs/
 
 # trained models (re-create with `axiom train-controller`)
-models/
+/models/
 deploy/bundle/
 
 # large raw request log from the Phase 6 benchmark (summary is in serve_bench.json/.md)
